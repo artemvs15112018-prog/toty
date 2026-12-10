@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101016">
+<title>Тотя — электронный дневник</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101016;color:#f5f3fa;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#171620;border-bottom:1px solid #30283e;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:800;color:#bd9aff}
+.logo span{color:white}
+.subtitle{color:#9691a4;font-size:12px;margin-top:5px}
+main{padding:18px;max-width:650px;margin:auto;padding-bottom:100px}
+h2{font-size:23px;margin:12px 0}
+h3{margin:0 0 12px}
+.card{background:#1b1924;border:1px solid #30283e;border-radius:18px;padding:17px;margin:13px 0}
+.hero{background:linear-gradient(135deg,#38245b,#211b32);border:0}
+.muted{color:#aaa4b7;font-size:13px}
+.big{font-size:32px;font-weight:bold;margin:8px 0}
+.purple{color:#c6a5ff}
+button{border:0;border-radius:12px;padding:12px 15px;background:#a77bea;color:#160f22;font-weight:bold;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191721;border-top:1px solid #30283e;display:flex;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:transparent;color:#aaa4b7;padding:8px 4px;font-size:11px;flex:1}
+nav button.active{color:#c6a5ff}
+.page{display:none}.page.active{display:block}
+.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #30283e}
+.item:last-child{border:0}
+.grade{background:#34294b;color:#d4baff;border-radius:9px;padding:7px 11px;font-weight:bold}
+.tag{font-size:11px;color:#c6a5ff;background:#30243f;padding:5px 8px;border-radius:20px}
+.task{display:flex;align-items:center;gap:10px}
+.task input{accent-color:#b58aff;width:18px;height:18px}
+a{color:#c6a5ff}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">тотя<span> ❤️</span></div>
+ <div class="subtitle">ТВОЙ ШКОЛЬНЫЙ ДНЕВНИК</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="card hero">
+  <div class="muted">Добро пожаловать!</div>
+  <h2>Привет, ученик 👋</h2>
+  <div class="muted">Твой школьный день под контролем</div>
+  <p class="tag">ДЕМО-РЕЖИМ</p>
+ </div>
+ <h2>Сегодня</h2>
+ <div class="card">
+  <div class="muted">Средний балл (пример)</div>
+  <div class="big purple">4.6</div>
+  <div class="muted">Это демонстрационные оценки</div>
+ </div>
+ <div class="card">
+  <h3>Ближайший урок</h3>
+  <div class="big">09:00</div>
+  <b>Математика</b>
+  <div class="muted">Кабинет 205 · Учитель: Иванова И.И.</div>
+ </div>
+ <div class="card">
+  <h3>Домашние задания</h3>
+  <div class="big">3</div>
+  <div class="muted">Пример заданий на сегодня</div>
+ </div>
+</section>
+
+<section id="grades" class="page">
+ <h2>Мои оценки</h2>
+ <div class="card">
+  <div class="item"><span>Математика</span><span class="grade">5</span></div>
+  <div class="item"><span>Русский язык</span><span class="grade">4</span></div>
+  <div class="item"><span>История</span><span class="grade">5</span></div>
+  <div class="item"><span>Английский язык</span><span class="grade">4</span></div>
+  <div class="item"><span>Физика</span><span class="grade">5</span></div>
+ </div>
+ <p class="muted">Оценки приведены для демонстрации.</p>
+</section>
+
+<section id="schedule" class="page">
+ <h2>Расписание</h2>
+ <div class="card">
+  <div class="item"><span>09:00 · Математика</span><span>205</span></div>
+  <div class="item"><span>09:50 · Русский язык</span><span>112</span></div>
+  <div class="item"><span>10:50 · История</span><span>301</span></div>
+  <div class="item"><span>11:40 · Английский</span><span>208</span></div>
+  <div class="item"><span>12:40 · Физкультура</span><span>Зал</span></div>
+ </div>
+ <p class="muted">Демонстрационное расписание.</p>
+</section>
+
+<section id="homework" class="page">
+ <h2>Домашние задания</h2>
+ <div class="card">
+  <label class="task"><input type="checkbox" data-task="math"> Математика — номера 120, 121</label>
+  <div class="muted">Срок: завтра</div>
+ </div>
+ <div class="card">
+  <label class="task"><input type="checkbox" data-task="rus"> Русский язык — упражнение 45</label>
+  <div class="muted">Срок: завтра</div>
+ </div>
+ <div class="card">
+  <label class="task"><input type="checkbox" data-task="hist"> История — прочитать параграф 8</label>
+  <div class="muted">Срок: пятница</div>
+ </div>
+ <p class="muted">Отмечай выполненные задания галочками.</p>
+</section>
+
+<section id="attendance" class="page">
+ <h2>Посещаемость</h2>
+ <div class="card">
+  <div class="item"><span>Понедельник</span><span class="tag">Был(а)</span></div>
+  <div class="item"><span>Вторник</span><span class="tag">Был(а)</span></div>
+  <div class="item"><span>Среда</span><span class="tag">Был(а)</span></div>
+ </div>
+ <p class="muted">Пример посещаемости, не реальные школьные данные.</p>
+</section>
+
+<section id="messages" class="page">
+ <h2>Сообщения</h2>
+ <div class="card">
+  <h3>Школьные объявления</h3>
+  <p>Добро пожаловать в электронный дневник «Тотя»!</p>
+  <div class="muted">Демонстрационное сообщение</div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2>Профиль</h2>
+ <div class="card">
+  <div class="big">👤</div>
+  <h3>Ученик</h3>
+  <div class="muted">Имя пока не указано</div>
+  <div class="item"><span>Город</span><span>Не выбран</span></div>
+  <div class="item"><span>Школа</span><span>Не выбрана</span></div>
+  <div class="item"><span>Роль</span><span>Ученик</span></div>
+ </div>
+ <div class="card">
+  <h3>Вход через Госуслуги</h3>
+  <p class="muted">Кнопка открывает официальный сайт. Это пока не полноценная авторизация в дневнике.</p>
+  <a href="https://esia.gosuslugi.ru/login/" target="_blank" rel="noopener">
+   <button>Войти через Госуслуги</button>
+  </a>
+ </div>
+ <div class="card">
+  <h3>О приложении</h3>
+  <p class="muted">Тотя · Версия 1.0 · Демонстрационная версия</p>
+ </div>
+</section>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">⌂<br>Главная</button>
+ <button onclick="showPage('grades',this)">★<br>Оценки</button>
+ <button onclick="showPage('schedule',this)">▦<br>Расписание</button>
+ <button onclick="showPage('homework',this)">✓<br>Домашка</button>
+ <button onclick="showPage('profile',this)">☻<br>Профиль</button>
+</nav>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+document.querySelectorAll('[data-task]').forEach(box=>{
+ const key='totya_'+box.dataset.task;
+ box.checked=localStorage.getItem(key)==='true';
+ box.addEventListener('change',()=>{
+  localStorage.setItem(key,box.checked);
+ });
+});
+</script>
+</body>
+    </html>
